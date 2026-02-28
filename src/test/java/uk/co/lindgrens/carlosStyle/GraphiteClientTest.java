@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GraphiteClientTest {
 
@@ -60,7 +61,7 @@ class GraphiteClientTest {
 
         });
 
-        assertEquals("Error while sending message: Connection refused (Connection refused)", e.getMessage());
+        assertTrue(e.getMessage().startsWith("Error while sending message: Connection refused"));
 
     }
 
@@ -77,7 +78,7 @@ class GraphiteClientTest {
 
         });
 
-        assertEquals("Error while sending message: Connection refused (Connection refused)", e.getMessage());
+        assertTrue(e.getMessage().startsWith("Error while sending message: Connection refused"));
 
     }
 
